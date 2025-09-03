@@ -59,18 +59,26 @@ const App = () => {
   };
 
   const handleSubmit = () => {
-    const urls = fileList.map((item) => item.response);
+    const urls = fileList.map((item) => {
+      if (typeof item.response === 'string') {
+        return item.response;
+      }
+      return item.response.data;
+    });
+    console.log(urls);
 
     if (urls.length === 0) {
       message.error('请上传图片');
       return;
     }
+
     setLoading(true);
+
     updateMainUrlApi(urls)
       .then((res) => {
         console.log(res);
         message.success('提交成功', 1, () => {
-          setFileList([]);
+          getMainUrl();
         });
       })
       .finally(() => {
@@ -78,23 +86,26 @@ const App = () => {
       });
   };
 
-  useEffect(() => {
+  // 获取主图
+  const getMainUrl = () => {
     setFetching(true);
-    getMainUrlApi()
-      .then((res) => {
-        setFileList(
-          res.map((item) => ({
-            uid: item,
-            name: item,
-            status: 'done',
-            url: item,
-            response: item,
-          }))
-        );
-      })
-      .finally(() => {
-        setFetching(false);
-      });
+    getMainUrlApi().then((res) => {
+      setFileList(
+        res.map((item) => ({
+          uid: item,
+          name: item,
+          status: 'done',
+          url: item,
+          response: item,
+        }))
+      );
+    }).finally(() => {
+      setFetching(false);
+    });
+  };
+
+  useEffect(() => {
+    getMainUrl();
   }, []);
 
   return (

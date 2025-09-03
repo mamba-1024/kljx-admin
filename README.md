@@ -87,3 +87,10 @@ localhost:5173
   "on": true
 }]
 ```
+
+## 将 dist 传到服务器上
+```
+scp -r ./dist/* root@8.140.247.255:/www/wwwroot/8.140.247.255
+
+sudo nginx -s reload
+```

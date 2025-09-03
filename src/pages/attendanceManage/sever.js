@@ -1,7 +1,6 @@
 import { request } from '../../utils/request';
 import axios from 'axios';
 
-
 export async function attendanceListApi(query) {
   const res = await request({
     url: '/backend/attendance/list',
@@ -15,7 +14,6 @@ export async function attendanceListApi(query) {
   };
 }
 
-
 export async function exportApi(query) {
   try {
     const response = await axios.post('/backend/employee/export', query, {
@@ -25,8 +23,8 @@ export async function exportApi(query) {
     // 从响应中获取文件名
     const contentDisposition = response.headers['content-disposition'];
     const filename = contentDisposition
-        ? contentDisposition.split(';')[1].trim().split('=')[1]
-        : 'exported_file';
+      ? contentDisposition.split(';')[1].trim().split('=')[1]
+      : 'exported_file';
 
     // 创建下载链接并触发下载
     const url = window.URL.createObjectURL(new Blob([response.data]));
@@ -41,7 +39,6 @@ export async function exportApi(query) {
     console.error('导出文件失败', error);
   }
 }
-
 
 export async function exportDailyApi(query) {
   try {
@@ -51,9 +48,9 @@ export async function exportDailyApi(query) {
 
     // 从响应中获取文件名
     const contentDisposition = response.headers['content-disposition'];
-    const filename = contentDisposition
-        ? contentDisposition.split(';')[1].trim().split('=')[1]
-        : 'exported_file';
+    let filename = contentDisposition?.split('filename=')[1];
+    // 将文件名转码
+    filename = decodeURIComponent(filename);
 
     // 创建下载链接并触发下载
     const url = window.URL.createObjectURL(new Blob([response.data]));
@@ -69,7 +66,6 @@ export async function exportDailyApi(query) {
   }
 }
 
-
 export async function exportMonthApi(query) {
   try {
     const response = await axios.post('/backend/attendance/export/month', query, {
@@ -78,9 +74,9 @@ export async function exportMonthApi(query) {
 
     // 从响应中获取文件名
     const contentDisposition = response.headers['content-disposition'];
-    const filename = contentDisposition
-        ? contentDisposition.split(';')[1].trim().split('=')[1]
-        : 'exported_file';
+    let filename = contentDisposition?.split('filename=')[1];
+    // 将文件名转码
+    filename = decodeURIComponent(filename);
 
     // 创建下载链接并触发下载
     const url = window.URL.createObjectURL(new Blob([response.data]));

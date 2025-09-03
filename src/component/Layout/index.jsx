@@ -7,6 +7,7 @@ import DrawerComp from './Drawer';
 import Sidebar from './Sidebar';
 import Header from './Header';
 import Footer from './Footer';
+import PerformanceMonitor from '../PerformanceMonitor';
 import './index.less';
 
 import { ThemeContext, THEME, COLOR_WEAK, COLOR_PRIMARY } from '../../context';
@@ -21,6 +22,7 @@ function App() {
   const [fixedHeader, setFixedHeader] = useState(true);
   const [visible, setVisible] = useState(false);
   const [colorPrimary, setColorPrimary] = useState(COLOR_PRIMARY);
+  const [performanceVisible, setPerformanceVisible] = useState(false);
 
   const toggleSetting = (key, value) => {
     if (key === 'colorWeak') {
@@ -31,6 +33,9 @@ function App() {
     }
     if (key === 'fixedHeader') {
       setFixedHeader(value);
+    }
+    if (key === 'performanceMonitor') {
+      setPerformanceVisible(value);
     }
   };
 
@@ -48,8 +53,10 @@ function App() {
       toggleThemeVisible: setVisible,
       colorPrimary,
       toggleColorPrimary: setColorPrimary,
+      performanceVisible,
+      togglePerformanceVisible: setPerformanceVisible,
     }),
-    [collapsed, theme, colorWeak, fixedSidebar, fixedHeader, visible, colorPrimary],
+    [collapsed, theme, colorWeak, fixedSidebar, fixedHeader, visible, colorPrimary, performanceVisible],
   );
 
   const layoutStyle = useMemo(() => {
@@ -93,18 +100,16 @@ function App() {
                   <Outlet />
                 </ProCard>
               </PageContainer>
-              {/* <div
-                className="site-layout-background"
-                style={{
-                  padding: 24,
-                  minHeight: 360,
-                }}
-              >
-                <Outlet />
-              </div> */}
             </Content>
             <Footer />
             <DrawerComp />
+            {/* 性能监控浮动组件 */}
+            {performanceVisible && (
+              <PerformanceMonitor
+                floating
+                onClose={() => setPerformanceVisible(false)}
+              />
+            )}
           </Layout>
         </Layout>
       </ConfigProvider>

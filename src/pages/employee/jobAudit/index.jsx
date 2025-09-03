@@ -6,6 +6,7 @@ import {
   auditRefuseApi,
   batchAuditPassApi,
   batchAuditRejectApi,
+  updateEmployeeInfoApi,
 } from '../sever';
 import { message, Modal, Input, Form, Table, Space, Button } from 'antd';
 import dayjs from 'dayjs';
@@ -15,10 +16,13 @@ import { dateFormat } from '../../../utils/index';
 const { TextArea } = Input;
 
 export default () => {
+  const formRef = useRef();
   const actionRef = useRef();
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const [record, setRecord] = useState();
+  const [editing, setEditing] = useState(false);
+  const [editingRecord, setEditingRecord] = useState();
 
   const columns = [
     {
@@ -91,6 +95,17 @@ export default () => {
         if (record.auditStatus === 'WAIT_AUDIT') {
           operate.push(
             <a
+              key="editable3"
+              onClick={() => {
+                setEditing(true);
+                setEditingRecord(record);
+              }}
+            >
+              编辑
+            </a>
+          );
+          operate.push(
+            <a
               key="editable"
               onClick={async () => {
                 await auditPassApi({ id: record.id });
@@ -100,18 +115,18 @@ export default () => {
               }}
             >
               审核通过
-            </a>,
+            </a>
           );
           operate.push(
             <a
-              key="editable"
+              key="editable2"
               onClick={() => {
                 setIsOpen(true);
                 setRecord(record);
               }}
             >
               审核不通过
-            </a>,
+            </a>
           );
         }
         operate.push(
@@ -123,7 +138,7 @@ export default () => {
             key="view"
           >
             查看
-          </a>,
+          </a>
         );
         return operate;
       },
@@ -181,7 +196,6 @@ export default () => {
               >
                 批量审核不通过
               </Button>
-              {/* <Button type="primary" ghost>导出数据</Button> */}
             </Space>
           );
         }}
@@ -252,6 +266,42 @@ export default () => {
           </Form.Item>
         </Form>
       </Modal>
+      {editing ? (
+        <Modal
+          title="编辑"
+          open={editing}
+          onOk={async () => {
+            const values = formRef.current.getFieldsValue();
+            const res = await updateEmployeeInfoApi({
+              id: editingRecord.id,
+              phone: values.phone,
+              name: values.name,
+            });
+            if (res) {
+              message.success('编辑成功', 0.5, () => {
+                actionRef.current.reload();
+              });
+            } else {
+              message.error(res.message);
+            }
+            setEditing(false);
+            setEditingRecord(null);
+          }}
+          onCancel={() => {
+            setEditing(false);
+            setEditingRecord(null);
+          }}
+        >
+          <Form ref={formRef} initialValues={editingRecord}>
+            <Form.Item label="姓名" name="name">
+              <Input />
+            </Form.Item>
+            <Form.Item label="手机号" name="phone">
+              <Input />
+            </Form.Item>
+          </Form>
+        </Modal>
+      ) : null}
     </>
   );
 };

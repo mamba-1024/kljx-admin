@@ -1,11 +1,12 @@
+
 import { message } from 'antd';
 import axios from 'axios';
 import { getToken } from './token';
 
 // const requestHost = 'https://www.fastmock.site/mock/750e52b38d306262a62ff61d1858d451/kt';
 
-export const requestHost = 'http://hznanf.com';
-// const requestHost = 'http://112.124.2.130:8088';
+// export const requestHost = 'http://8.140.247.255:8088';
+export const requestHost = 'https://hzjy.asia';
 
 if (process.env.NODE_ENV === 'production') {
   console.log('NODE_ENV: production');
@@ -39,11 +40,11 @@ export async function request({ url, method, data, headers }) {
   try {
     const res = await fetch({ url, method, data, headers });
 
-    if (url.endsWith('/backend/upload')) {
-      console.log(url, res, 'res');
-      const urlHost = 'http://hznfsb.oss-cn-hangzhou.aliyuncs.com/';
-      return `${urlHost}${res.data}`;
-    }
+    // if (url.endsWith('/backend/upload')) {
+    //   console.log(url, res, 'res');
+    //   const urlHost = 'http://hzjy.oss-cn-hangzhou.aliyuncs.com/';
+    //   return `${urlHost}${res.data}`;
+    // }
 
     if (res.status === 200) {
       if (res.data.code === 200) {

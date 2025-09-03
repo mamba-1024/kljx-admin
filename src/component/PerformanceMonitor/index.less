@@ -1,0 +1,190 @@
+.performance-floating {
+  position: fixed;
+  top: 100px;
+  right: 20px;
+  z-index: 1000;
+  width: 300px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+}
+
+.performance-simple-card {
+  .ant-card-head {
+    min-height: auto;
+    padding: 8px 12px;
+  }
+
+  .ant-card-body {
+    padding: 12px;
+  }
+
+  .simple-metric {
+    text-align: center;
+    padding: 4px 0;
+
+    div:last-child {
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+  }
+}
+
+.performance-metric-card {
+  .ant-card-body {
+    padding: 16px;
+  }
+
+  .metric-subtitle {
+    color: #666;
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
+  .ant-statistic-content {
+    font-size: 18px;
+  }
+}
+
+.performance-score-card {
+  .score-circle {
+    text-align: center;
+  }
+
+  .ant-progress-circle {
+    .ant-progress-text {
+      font-size: 16px !important;
+      font-weight: 600;
+    }
+  }
+}
+
+.performance-detailed-view {
+  .ant-card {
+    border-radius: 8px;
+  }
+
+  .ant-card-head-title {
+    font-weight: 600;
+  }
+
+  .ant-list-item {
+    border-bottom: 1px solid #f0f0f0;
+    padding: 16px 0;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  .ant-list-item-meta-avatar {
+    margin-right: 12px;
+  }
+
+  .ant-list-item-meta-title {
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .ant-list-item-meta-description {
+    color: #666;
+    line-height: 1.5;
+
+    ul {
+      margin: 0;
+      color: #333;
+
+      li {
+        color: #666;
+        font-size: 13px;
+      }
+    }
+  }
+
+  .ant-descriptions-item-label {
+    font-weight: 600;
+    color: #333;
+  }
+
+  .ant-descriptions-item-content {
+    color: #666;
+  }
+
+  .ant-tag {
+    border-radius: 4px;
+  }
+
+  .ant-statistic {
+    .ant-statistic-title {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .ant-statistic-content {
+      font-size: 20px;
+      font-weight: 600;
+    }
+  }
+
+  .ant-progress {
+    .ant-progress-text {
+      font-size: 14px;
+    }
+  }
+}
+
+// 响应式设计
+@media (max-width: 768px) {
+  .performance-floating {
+    position: relative;
+    width: 100%;
+    right: auto;
+    top: auto;
+    margin-bottom: 16px;
+  }
+
+  .performance-detailed-view {
+    .ant-col {
+      margin-bottom: 16px;
+    }
+  }
+}
+
+// 暗色主题支持
+.ant-drawer-content {
+  .performance-detailed-view {
+    background: transparent;
+  }
+}
+
+// 动画效果
+.performance-metric-card {
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.performance-score-card {
+  .ant-progress-circle {
+    transition: all 0.3s ease;
+  }
+}
+
+// 自定义样式
+.ant-badge-status-text {
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+.ant-drawer-header {
+  .ant-drawer-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+} 

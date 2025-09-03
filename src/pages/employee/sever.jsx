@@ -48,6 +48,15 @@ export async function clearPointsApi(query) {
   });
 }
 
+// 更新员工手机号
+export async function updateEmployeeInfoApi(query) {
+  return await request({
+    url: '/backend/employee/updateEmployee',
+    method: 'post',
+    data: query,
+  });
+}
+
 // 审核列表
 export async function listAuditApi(query) {
   const res = await request({

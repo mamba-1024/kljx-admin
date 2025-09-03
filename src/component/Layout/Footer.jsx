@@ -9,6 +9,6 @@ export default () => (
       textAlign: 'center',
     }}
   >
-    React APP ©2022 Created by hkt
+    React APP ©2025 Created by hkt
   </Footer>
 );

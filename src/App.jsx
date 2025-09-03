@@ -7,10 +7,13 @@ import { LocaleContext, LOCALE, localeMap } from './context/locale';
 
 import Router from './routes';
 
+// import usePerformanceMonitor from './hooks/usePerformanceMonitor';
+
 dayjs.locale('zh-cn');
 
 dayjs.locale('zh-cn');
 function App() {
+  // const { performanceData, collectCurrentData, isSupported } = usePerformanceMonitor();
   const [language, setLanguage] = useState(LOCALE);
   const store = useMemo(
     () => ({
@@ -19,6 +22,7 @@ function App() {
     }),
     [language],
   );
+
   return (
     <LocaleContext.Provider value={store}>
       <ConfigProvider locale={localeMap[language]}>

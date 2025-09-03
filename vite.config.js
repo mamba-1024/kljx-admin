@@ -3,6 +3,10 @@ import react from '@vitejs/plugin-react';
 import { resolve } from 'path';
 import { terser } from 'rollup-plugin-terser';
 
+const requestHost = 'https://hzjy.asia';
+// const requestHost = 'http://8.140.247.255:8088';
+// const requestHost = 'http://localhost:8088';
+
 // https://vitejs.dev/config/
 export default defineConfig({
   server: {
@@ -11,7 +15,7 @@ export default defineConfig({
     open: true, // 自动打开浏览器
     proxy: {
       '/backend': {
-        target: 'https://hznanf.com',
+        target: requestHost,
         changeOrigin: true,
         headers: {
           'X-Requested-With': 'XMLHttpRequest',
@@ -22,7 +26,7 @@ export default defineConfig({
         // rewrite: (path) => path.replace(/^\/backend/, '/backend'),
       },
       '/index': {
-        target: 'https://hznanf.com',
+        target: requestHost,
         changeOrigin: true,
         headers: {
           'X-Requested-With': 'XMLHttpRequest',

@@ -17,6 +17,7 @@ export default function DrawerComp() {
     toggleThemeVisible,
     colorPrimary: color,
     toggleColorPrimary,
+    performanceVisible,
   } = useContext(ThemeContext);
 
   const showDrawer = () => {
@@ -130,6 +131,18 @@ export default function DrawerComp() {
                 />
               ),
             },
+            {
+              title: '性能监控',
+              action: (
+                <Switch
+                  size="small"
+                  checked={!!performanceVisible}
+                  onChange={(checked) => {
+                    changeSetting('performanceMonitor', checked);
+                  }}
+                />
+              ),
+            },
           ]}
         />
       </div>
@@ -142,7 +155,7 @@ function renderLayoutSettingItem(item) {
     disabled: item.disabled,
   });
   return (
-    <Tooltip title={item.disabled ? item.disabledReason : ''} placement="left">
+    <Tooltip title={item.disabled ? item.disabled : ''} placement="left">
       <List.Item actions={[action]}>
         <span style={{ opacity: item.disabled ? 0.5 : 1 }}>{item.title}</span>
       </List.Item>

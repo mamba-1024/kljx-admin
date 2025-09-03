@@ -9,7 +9,7 @@ import {
   LoginForm,
   ProFormText,
 } from '@ant-design/pro-components';
-import logo from '../../public/logo.png';
+import logo from '../../public/logo.svg';
 
 function App() {
   const [loading, setLoading] = useState(false);
@@ -37,8 +37,8 @@ function App() {
     <div className="login-container h-screen bg-white pt-10">
       <LoginForm
         logo={<Image src={logo} width={100} preview={false} />}
-        title={<div className="text-transparent text-2xl">后台</div>}
-        subTitle={<div className="font-bold text-xl">杭州南方化工设备有限公司</div>}
+        // title={<div className=" text-2xl">科力机械</div>}
+        subTitle={<div className="font-bold text-xl">宜兴市科力建材机械设备有限公司</div>}
         onFinish={onFinish}
         loading={loading}
       >

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Layout, Menu, Image } from 'antd';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { sidebarMenus, sidebarMenusAll } from '../../routes';
-import logo from '../../public/logo.png';
+import logo from '../../public/keli.jpg';
 import { ThemeContext } from '../../context';
 
 const { Sider } = Layout;
@@ -58,7 +58,7 @@ export default () => {
         {/* <img src={logo} className="app-logo" alt="logo" /> */}
         {!collapsed && (
           <div className={`logo-title logo-title-${theme}`}>
-            <Image src={logo} height={60} alt="logo" preview={false} />
+            <Image src={logo} width={160} alt="logo" preview={false} />
           </div>
         )}
       </div>

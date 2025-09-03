@@ -8,6 +8,7 @@ const Sudoku = React.lazy(() => import('../pages/infoManage/company'));
 const InfoEdit = React.lazy(() => import('../pages/infoManage/infoEdit'));
 const IndexConfig = React.lazy(() => import('../pages/infoManage/indexConfig'));
 const Detail = React.lazy(() => import('../pages/infoManage/detail'));
+// const Performance = React.lazy(() => import('../pages/performance'));
 
 const Routes = [
   {
@@ -62,6 +63,15 @@ const Routes = [
         element: LazyComp(Detail),
         crumb: ['配置管理', '详情信息'], // 自定义面包屑
       },
+      // {
+      //   path: '/infoManage/performance',
+      //   key: '/infoManage/performance',
+      //   label: '性能监控',
+      //   hide: false,
+      //   exact: true,
+      //   element: LazyComp(Performance),
+      //   crumb: ['配置管理', '性能监控'], // 自定义面包屑
+      // },
     ],
   },
 ];

@@ -11,6 +11,8 @@ import {
   ProFormUploadButton,
   ProFormTextArea,
   ProFormSwitch,
+  ProFormRadio,
+  ProFormDependency,
 } from '@ant-design/pro-components';
 import { message, Skeleton, Button, Drawer, Spin } from 'antd';
 import {
@@ -37,7 +39,8 @@ function MyEditor() {
   const type = searchParams.get('type');
   // 编辑还是新增
   const action = searchParams.get('action');
-
+  // 主图配置方式
+  const [mainType, setMainType] = useState('input');
   // editor 实例
   const [editor, setEditor] = useState(null); // JS 语法
   // 编辑器内容
@@ -94,10 +97,10 @@ function MyEditor() {
       setUploading(true);
       // file 即选中的文件
       const res = await uploadImgApi(file);
-      const url = res;
+      // const url = res.data;
       // 自己实现上传，并得到图片 url alt href
       // 最后插入图片
-      insertFn(url);
+      insertFn(res);
       setUploading(false);
     },
   };
@@ -141,10 +144,11 @@ function MyEditor() {
           const params = {
             title: values.title,
             [type === 'product' ? 'productMainUrl' : 'actionMainUrl']:
-              values.productMainUrl[0].response,
+            values.mainType === 'input' ? values.productMainUrlInput : (values.productMainUrl[0].url || values.productMainUrl[0].response.data),
             shortDesc: values.shortDesc,
             htmlContent: html,
           };
+
           if (type === 'product') {
             params.showIndex = values.showIndex;
           }
@@ -205,27 +209,65 @@ function MyEditor() {
           maxLength={60}
           initialValue={detail?.shortDesc}
         />
-        <ProFormUploadButton
+        <ProFormRadio.Group
           rules={[{ required: true }]}
-          label="主图"
-          name="productMainUrl"
-          max={1}
-          action={uploadApi()}
-          fieldProps={{
-            headers: { Authorization: getToken() },
-            accept,
-          }}
-          listType="picture-card"
-          accept={accept}
-          beforeUpload={beforeUpload}
-          onPreview={onPreview}
-          formItemProps={{
-            initialValue:
-              detail?.productMainUrl || detail?.actionMainUrl
-                ? [{ status: 'done', url: detail?.productMainUrl || detail?.actionMainUrl }]
-                : [],
-          }}
+          name="mainType"
+          label="主图配置方式"
+          options={[
+            {
+              label: '输入链接',
+              value: 'input',
+            },
+            {
+              label: '上传',
+              value: 'upload',
+            },
+          ]}
+          initialValue={mainType}
+          onChange={(value) => setMainType(value)}
         />
+        <ProFormDependency name={['mainType']}>
+          {({ mainType: mainTypeValue }) => {
+            if (mainTypeValue === 'input') {
+              return (
+                <>
+                  <ProFormTextArea
+                    hidden={mainType === 'upload'}
+                    label="主图链接"
+                    name="productMainUrlInput"
+                    placeholder="请输入图片链接"
+                    maxLength={60}
+                    initialValue={detail?.productMainUrl || detail?.actionMainUrl}
+                    rules={[{ required: true }]}
+                  />
+                </>
+              );
+            }
+            return (
+              <ProFormUploadButton
+                rules={[{ required: true }]}
+                label="上传主图"
+                name="productMainUrl"
+                max={1}
+                action={uploadApi()}
+                fieldProps={{
+                  headers: { Authorization: getToken() },
+                  accept,
+                }}
+                listType="picture-card"
+                accept={accept}
+                beforeUpload={beforeUpload}
+                onPreview={onPreview}
+                formItemProps={{
+                  initialValue:
+                    detail?.productMainUrl || detail?.actionMainUrl
+                      ? [{ status: 'done', url: detail?.productMainUrl || detail?.actionMainUrl }]
+                      : [],
+                }}
+              />
+            );
+          }}
+        </ProFormDependency>
         <ProForm.Item
           label="正文内容"
           rules={[{ required: true }]}

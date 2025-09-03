@@ -62,7 +62,7 @@ export default () => {
             navigate(`/infoManage/infoEdit?action=edit&type=product&id=${record.id}`);
           }}
           rel="noopener noreferrer"
-          key="view"
+          key="edit"
         >
           编辑
         </a>,
@@ -84,7 +84,7 @@ export default () => {
         >
           <a
             rel="noopener noreferrer"
-            key="view"
+            key="delete"
           >
             删除
           </a>
