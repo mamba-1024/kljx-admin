@@ -4,8 +4,7 @@ import { ExportOutlined } from '@ant-design/icons';
 import { ProTable } from '@ant-design/pro-components';
 import dayjs from 'dayjs';
 import { attendanceListApi, exportDailyApi, exportMonthApi } from '../sever';
-import { dateFormat, isNull } from '../../../utils/index';
-import { dateFormat2 } from '../../../utils/index';
+import { isNull, dateFormat2 } from '../../../utils/index';
 
 export default () => {
   const actionRef = useRef();
@@ -83,26 +82,52 @@ export default () => {
       },
     },
     {
-      title: '普通班次',
+      title: '上午班次',
       search: false,
       children: [
         {
-          title: '上班时间',
-          dataIndex: 'commonRecord1',
+          title: '上午上班时间',
+          dataIndex: 'amStartTime',
           search: false,
           render: (_, record) => {
-            return record.commonRecord?.punchUpTime
-              ? dayjs(`${record.commonRecord?.punchUpTime}`).format(dateFormat2)
+            return record.commonRecord?.amStartTime
+              ? dayjs(`${record.commonRecord?.amStartTime}`).format(dateFormat2)
               : '-';
           },
         },
         {
-          title: '下班时间',
-          dataIndex: 'commonRecord',
+          title: '上午下班时间',
+          dataIndex: 'amEndTime',
           search: false,
           render: (_, record) => {
-            return record.commonRecord?.punchDownTime
-              ? dayjs(`${record.commonRecord?.punchDownTime}`).format(dateFormat2)
+            return record.commonRecord?.amEndTime
+              ? dayjs(`${record.commonRecord?.amEndTime}`).format(dateFormat2)
+              : '-';
+          },
+        },
+      ],
+    },
+    {
+      title: '下午班次',
+      search: false,
+      children: [
+        {
+          title: '下午上班时间',
+          dataIndex: 'pmStartTime',
+          search: false,
+          render: (_, record) => {
+            return record.commonRecord?.pmStartTime
+              ? dayjs(`${record.commonRecord?.pmStartTime}`).format(dateFormat2)
+              : '-';
+          },
+        },
+        {
+          title: '下午下班时间',
+          dataIndex: 'pmEndTime',
+          search: false,
+          render: (_, record) => {
+            return record.commonRecord?.pmEndTime
+              ? dayjs(`${record.commonRecord?.pmEndTime}`).format(dateFormat2)
               : '-';
           },
         },
@@ -161,7 +186,7 @@ export default () => {
         columns={columns}
         actionRef={actionRef}
         cardBordered
-        request={async (params = {}, sort, filter) => {
+        request={async (params = {}) => {
           return attendanceListApi({
             page: params.current,
             pageSize: params.pageSize,

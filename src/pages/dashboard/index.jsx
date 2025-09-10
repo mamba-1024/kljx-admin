@@ -15,6 +15,7 @@ import {
 } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import dayjs from 'dayjs';
+// import Test from './Test';
 
 /**
   第一排：昨日新增员工数，昨日正常上班员工数，昨天加班员工数
@@ -207,6 +208,7 @@ export default function Dashboard() {
 
   return (
     <div>
+      {/* <Test /> */}
       <PageHeader onBack={() => null} title="数据大盘" backIcon={false} />
       <Row gutter={[24, 24]}>
         {Object.keys(employeeCountMap).map((key) =>
